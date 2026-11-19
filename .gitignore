@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+vlm/
+.venv/
+venv/
+env/
+
+# DROID datasets and model checkpoints
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Experiment logs
+logs/
+*.log
+runs/
+wandb/
+tensorboard/
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.swp
+*~
+.ipynb_checkpoints/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example

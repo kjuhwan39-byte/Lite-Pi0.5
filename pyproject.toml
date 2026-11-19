@@ -1,0 +1,42 @@
+[project]
+name = "lite-pi05"
+version = "0.1.0"
+description = "Standalone PyTorch Lite-Pi0.5 research experiments"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.7.1",
+    "transformers==4.53.2",
+    "accelerate>=1.7,<2",
+    "numpy>=1.26,<2",
+    "pillow>=11,<12",
+    "safetensors>=0.5,<1",
+    "sentencepiece>=0.2,<1",
+    "einops>=0.8,<1",
+    "pandas>=2.2,<3",
+    "tqdm>=4.66,<5",
+    "num2words>=0.5.13",
+]
+
+[project.optional-dependencies]
+droid = [
+    "tensorflow-cpu==2.15.0",
+    "tensorflow-datasets==4.9.9",
+]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.8,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openpi"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
