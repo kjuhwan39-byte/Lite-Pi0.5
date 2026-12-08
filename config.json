@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "purpose": "Research manifest; not a native CLI config. Apply model overrides to the matching model version.",
+  "model": {
+    "model_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "num_hidden_layers": 16,
+    "visual_tokens": 64,
+    "token_strategy": "uniform",
+    "action_dim": 32,
+    "state_dim": 32,
+    "action_horizon": 50,
+    "context_dim": 960,
+    "expert_variant": "gemma_300m",
+    "cross_attention_heads": 8,
+    "vlm_dtype": "bfloat16",
+    "freeze_vlm": true,
+    "image_splitting": true,
+    "flow_steps": 10,
+    "gradient_checkpointing": false,
+    "include_text_tokens": true,
+    "max_text_tokens": 128,
+    "preserve_full_context": false,
+    "log_dir": "logs",
+    "experiment_id": "lite_pi05",
+    "enable_runtime_logging": false
+  },
+  "droid": {
+    "model_module": "openpi.models_pytorch.lite_pi0",
+    "dataset": "DROID carrot pick-and-place (LeRobot subset)",
+    "image_size": 224,
+    "train_episodes": 40,
+    "validation_episodes": 10,
+    "train_frames": 7789,
+    "validation_frames": 1945,
+    "valid_action_dims": 7,
+    "checkpoint_step": 400,
+    "checkpoint_path": null,
+    "training_cli_verified": false,
+    "training_model_overrides": {
+      "image_splitting": true
+    },
+    "optimized_inference_model_overrides": {
+      "image_splitting": false
+    },
+    "evaluation": {
+      "fixed_noise_per_sample": true,
+      "validation_frames": 1945,
+      "metrics": "normalized action MAE/RMSE",
+      "hardware": "RTX 4090",
+      "splitting_on": {
+        "mae": 0.864177,
+        "rmse": 1.134709,
+        "latency_ms": 447.5,
+        "gpu_memory_mib": 3197.99
+      },
+      "splitting_off": {
+        "mae": 0.869678,
+        "rmse": 1.140618,
+        "latency_ms": 179.9,
+        "gpu_memory_mib": 2410.98
+      }
+    }
+  },
+  "libero": {
+    "dataset": "LIBERO-Spatial",
+    "data_dir": "data/libero",
+    "image_size": 128,
+    "train_samples": 56170,
+    "validation_samples": 6080,
+    "train_episodes_per_task": 45,
+    "validation_episodes_per_task": 5,
+    "model_overrides": {
+      "image_splitting": true
+    },
+    "training": {
+      "max_steps": 3000,
+      "batch_size": 1,
+      "grad_accum": 8,
+      "num_workers": 2,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "optimizer": "AdamW",
+      "gate_init": 0.1,
+      "seed": 42,
+      "log_every": 100,
+      "val_every": 500,
+      "val_batches": 50,
+      "save_every": 1000
+    },
+    "evaluation": {
+      "episodes_per_task": 1,
+      "tasks": 10,
+      "max_steps": 300,
+      "replan_interval": 5,
+      "seed": 42,
+      "flow_steps": 10
+    },
+    "versions": {
+      "v2": {
+        "model_module": "openpi.models_pytorch.lite_pi0_v2",
+        "model_overrides": {
+          "action_attention": "bidirectional"
+        },
+        "best_validation_loss": 0.770392,
+        "best_checkpoint_step": 2500,
+        "best_checkpoint": "outputs/lite_pi05/v2a_bidirectional_d18_3000/best/checkpoint_step_00002500.pt",
+        "rollout_successes": 0,
+        "rollout_episodes": 10
+      },
+      "v3": {
+        "model_module": "openpi.models_pytorch.lite_pi0_v3",
+        "model_overrides": {
+          "action_attention": "bidirectional",
+          "context_attention_mode": "layerwise_shared"
+        },
+        "best_validation_loss": 0.821484,
+        "best_checkpoint_step": 3000,
+        "best_checkpoint": "outputs/lite_pi05/v3b_layerwise_shared_d18_3000/best/checkpoint_step_00003000.pt",
+        "rollout_successes": 0,
+        "rollout_episodes": 10
+      },
+      "v4": {
+        "model_module": "openpi.models_pytorch.lite_pi0_v4",
+        "model_overrides": {
+          "action_attention": "bidirectional",
+          "context_attention_mode": "layerwise_shared",
+          "timestep_sampling": "beta_1p5_1_scaled"
+        },
+        "best_validation_loss": 0.886539,
+        "best_checkpoint_step": 2500,
+        "best_checkpoint": "outputs/lite_pi05/v4_beta_d18_3000_20261128_151300/best/checkpoint_step_00002500.pt",
+        "rollout_successes": 0,
+        "rollout_episodes": 10
+      }
+    }
+  },
+  "expert_depth_variants": {
+    "gemma_300m": 18,
+    "gemma_300m_d12": 12,
+    "gemma_300m_d9": 9,
+    "gemma_300m_d6": 6
+  },
+  "status": {
+    "last_completed_step": 216,
+    "v5_implemented": false,
+    "reduced_depth_full_training_completed": false
+  }
+}
